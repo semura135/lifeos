@@ -1,8 +1,10 @@
 import { Router } from "express";
 import { pool } from "../config/database.js";
 import { sendSuccess } from "../utils/api-response.js";
+import authRoutes from "./auth.routes.js";
 
 const router = Router();
+router.use("/auth", authRoutes);
 
 router.get("/health", (req, res) => {
   return sendSuccess(res, {
